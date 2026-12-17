@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Museum of Small Hours — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #2b2350 0%, #171233 55%, #0d0a24 100%);
+    color: #f3ead2; min-height: 100vh; padding: 18px 16px 26px;
+    user-select: none; -webkit-user-select: none;
+  }
+  header { max-width: 1240px; margin: 0 auto 10px; display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+  h1 { font-size: 34px; letter-spacing: .5px; color: #ffe9a8; text-shadow: 0 2px 14px rgba(255,190,60,.35); }
+  h1 small { display: block; font-size: 14px; font-style: italic; color: #cbbfe8; letter-spacing: 2px; margin-top: 2px; }
+  .hud { margin-left: auto; display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .stat { background: rgba(255,255,255,.07); border: 1px solid rgba(255,233,168,.35); border-radius: 12px;
+          padding: 6px 14px; text-align: center; min-width: 92px; }
+  .stat b { display: block; font-size: 22px; color: #fff6dd; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #b9aede; }
+  #foundStat b { color: #8ef0b2; }
+  nav { max-width: 1240px; margin: 0 auto 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  button {
+    font-family: inherit; font-size: 14px; cursor: pointer; color: #f3ead2;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,233,168,.4);
+    border-radius: 999px; padding: 7px 16px; transition: all .15s;
+  }
+  button:hover { background: rgba(255,233,168,.22); }
+  button.active { background: #e8b64c; color: #2a1d05; font-weight: bold; border-color: #ffe9a8; }
+  button:disabled { opacity: .45; cursor: default; }
+  #sceneName { font-style: italic; color: #d9cdf5; margin-left: 6px; font-size: 15px; }
+  main { max-width: 1240px; margin: 0 auto; display: flex; gap: 18px; justify-content: center; position: relative; }
+  .frame { position: relative; }
+  .frame label { display: block; text-align: center; font-size: 12px; letter-spacing: 3px;
+                 text-transform: uppercase; color: #b9aede; margin-bottom: 6px; }
+  canvas.board {
+    display: block; width: 596px; height: 447px; border-radius: 14px; cursor: crosshair;
+    border: 3px solid #c9a24d; box-shadow: 0 14px 44px rgba(0,0,0,.55), inset 0 0 0 2px rgba(0,0,0,.35);
+    background: #222;
+  }
+  #toast {
+    position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%) scale(.9);
+    background: rgba(20,14,48,.92); border: 2px solid #e8b64c; border-radius: 18px;
+    padding: 26px 44px; text-align: center; opacity: 0; pointer-events: none; transition: all .25s; z-index: 5;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%,-50%) scale(1); pointer-events: auto; }
+  #toast h2 { color: #ffe9a8; font-size: 30px; margin-bottom: 6px; }
+  #toast .stars { font-size: 40px; color: #ffc93c; letter-spacing: 8px; text-shadow: 0 0 18px rgba(255,190,60,.6); }
+  #toast p { color: #d9cdf5; margin: 8px 0 16px; font-size: 16px; }
+  footer { max-width: 1240px; margin: 14px auto 0; text-align: center; color: #9d8fc7; font-size: 13.5px; font-style: italic; }
+  kbd { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-bottom-width: 2px;
+        border-radius: 5px; padding: 0 6px; font-family: inherit; font-style: normal; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Museum of Small Hours<small>SPOT THE DIFFERENCE · FIVE QUIET ROOMS</small></h1>
+  <div class="hud">
+    <div class="stat" id="foundStat"><b id="found">0 / 7</b><span>differences</span></div>
+    <div class="stat"><b id="timer">0:00</b><span>time</span></div>
+    <div class="stat"><b id="score">0</b><span>score</span></div>
+    <div class="stat"><b id="combo">×1</b><span>combo</span></div>
+  </div>
+</header>
+<nav id="rooms"></nav>
+<main>
+  <div class="frame"><label>The exhibit</label><canvas class="board" id="left" width="596" height="447"></canvas></div>
+  <div class="frame"><label>The forgery</label><canvas class="board" id="right" width="596" height="447"></canvas></div>
+  <div id="toast">
+    <h2 id="toastTitle">Room cleared</h2>
+    <div class="stars" id="toastStars">★★★</div>
+    <p id="toastText"></p>
+    <button id="nextBtn">Next room →</button>
+  </div>
+</main>
+<footer>
+  Seven details in the forgery have been tampered with — click either picture to accuse one.
+  A wrong accusation costs 5 seconds. <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>1</kbd>–<kbd>5</kbd> rooms · <kbd>R</kbd> reshuffle
+</footer>
+<script src="src/main.js"></script>
+</body>
+</html>
